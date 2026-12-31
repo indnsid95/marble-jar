@@ -55,7 +55,7 @@ GitHub pauses daily updates after 60 days with no changes to a public repository
 
 ## Opening Settings
 
-Settings asks a math question at first. In Settings, under Opening Settings, you can switch to your own password. If you forget it, tap I forgot it and come back after 24 hours.
+Settings opens without a question at first. Under Opening Settings you can add your own password or a math question. If you forget it, tap I forgot it and come back after 24 hours.
 
 ## Online board games
 
