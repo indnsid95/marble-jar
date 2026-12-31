@@ -1,0 +1,2 @@
+{"name":"Marble Jar","short_name":"Marble Jar","description":"Games, puzzles and kids' videos for ages 2 to 15","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#ffc52e","theme_color":"#ffc52e","categories":["kids","education"],
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

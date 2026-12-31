@@ -1,0 +1,16 @@
+[
+{"name":"Blippi","handle":"@Blippi","ages":"ab","topic":"trucks"},
+{"name":"Super Simple Songs","handle":"@SuperSimpleSongs","ages":"a","topic":"songs"},
+{"name":"Ms Rachel","handle":"@msrachel","ages":"a","topic":"songs"},
+{"name":"Sesame Street","handle":"@SesameStreet","ages":"ab","topic":"letters"},
+{"name":"Numberblocks","handle":"@Numberblocks","ages":"ab","topic":"numbers"},
+{"name":"Danny Go!","handle":"@DannyGo","ages":"ab","topic":"moving"},
+{"name":"Cosmic Kids Yoga","handle":"@CosmicKidsYoga","ages":"ab","topic":"moving"},
+{"name":"SciShow Kids","handle":"@scishowkids","ages":"b","topic":"science"},
+{"name":"Art for Kids Hub","handle":"@ArtforKidsHub","ages":"bc","topic":"art"},
+{"name":"Nat Geo Kids","handle":"@natgeokids","ages":"bc","topic":"animals"},
+{"name":"Peekaboo Kidz","handle":"@Peekaboo_Kidz","ages":"c","topic":"science"},
+{"name":"Crash Course Kids","handle":"@crashcoursekids","ages":"c","topic":"science"},
+{"name":"TED-Ed","handle":"@TEDEd","ages":"d","topic":"puzzles","only":"riddle|puzzle|solve"},
+{"name":"Code.org","handle":"@codeorg","ages":"d","topic":"coding"}
+]

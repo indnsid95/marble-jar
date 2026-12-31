@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Marble Jar</title>
+<meta name="claude:search" content="Marble Jar is a kids' learning app for ages 2 to 15. A child picks the character their size on a height chart and gets games and kids-only videos for that age, with search and picks based on what they like: ABCs, counting, puzzles, spelling, times tables, sudoku, robot coding and more. Finished games drop marbles in a jar. A grown-ups area adds videos and sets a daily time limit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc52e">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Grandstander;font-weight:800;src:url(fonts/grandstander-800.woff2);font-display:swap}
+@font-face{font-family:Lexend;font-weight:400;src:url(fonts/lexend-400.woff2);font-display:swap}
+@font-face{font-family:Lexend;font-weight:600;src:url(fonts/lexend-600.woff2);font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#20204a;--soft:#eeedf8;--deep:#20204a;--age:#ffc52e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17173a;--ink:#f4f3ff;--soft:#2a2a58}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17173a;--ink:#f4f3ff;--soft:#2a2a58}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Grandstander,"Comic Sans MS",sans-serif;font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,36px)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:4px solid #3557ff;outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}#stage .btn{background:var(--deep);color:#fff}
+.btn.alt{background:var(--soft);color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ic{width:52px;height:52px;padding:0;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;flex:none}.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#tabs{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--deep)}
+#tabs button{flex:1;max-width:230px;min-height:62px;border-radius:18px;color:#fff;font:800 17px/1 Grandstander,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#tabs svg{width:30px;height:30px}#tabs button[aria-current=page]{background:var(--age);color:var(--deep)}
+#home{padding-bottom:104px;min-height:100dvh}
+</style></head><body>
+<style>
+.top{background:var(--age);color:var(--deep);transition:background .3s}
+.bar{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+.bar .big{font-size:24px;margin-right:auto;padding:8px 0}
+.pill{white-space:nowrap;min-height:44px;padding:6px 16px;border-radius:99px;background:#fff;color:var(--deep);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.dot{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#e8385d 16%)}
+#line{display:flex;align-items:flex-end;gap:clamp(4px,2vw,24px);margin-top:14px;background:repeating-linear-gradient(to top,transparent 0 38px,#20204a2e 38px 40px)}
+.kid{flex:1;padding:0;color:var(--deep);text-align:center;display:flex;flex-direction:column;align-items:center;opacity:.5;transition:opacity .2s}
+.kid[aria-pressed=true]{opacity:1}
+.kid b{font:800 clamp(17px,3vw,26px)/1 Grandstander,sans-serif;background:#fff;padding:8px 12px 5px;border-radius:12px;margin-bottom:8px;white-space:nowrap}
+.kid[aria-pressed=true] b{background:var(--deep);color:#fff}
+.kid svg{display:block;width:100%;max-width:170px}
+.kid[aria-pressed=true] svg{animation:hop .45s}@keyframes hop{40%{transform:translateY(-14px)}}
+section{padding:34px 0 10px}section>p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px;margin-top:18px}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;text-align:left;border-radius:22px;overflow:hidden;color:var(--deep);padding:0;background:var(--c)}
+.tile:active{transform:scale(.97)}
+.tile svg{width:100%;aspect-ratio:3/2;display:block}
+.tile strong{font:800 20px/1.1 Grandstander,sans-serif;padding:0 14px 14px}
+.vid{border-radius:14px;background:none;color:var(--ink);overflow:visible;text-decoration:none}
+.vid .cover{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--c);color:var(--deep);padding:12px;overflow:hidden;width:100%}
+.vid .cover::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:#ffffff59;right:-18%;bottom:-38%}
+.vid .cover .big{font-size:clamp(16px,2vw,21px);position:relative;display:block;padding-right:10px}
+.vid .cover i{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--deep)}
+.vid .cover i::after{content:"";position:absolute;left:17px;top:13px;border:9px solid transparent;border-left:15px solid #fff;border-right:0}
+.vid small{font-size:14px;padding:8px 2px}
+.vid .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vid.pic .cover .big{display:none}.vid b{font-weight:600;font-size:15px;line-height:1.3;padding:8px 2px 0}.vid b+small{padding-top:2px}.vid:not(.pic) b{display:none}
+#sf{display:flex;gap:10px;margin-top:16px}#q{flex:1;min-height:52px;border-radius:99px;border:3px solid var(--ink);background:var(--bg);padding:8px 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips button{min-height:44px;padding:8px 16px;border-radius:99px;background:var(--soft);font-weight:600}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#wm{margin-top:14px}#wm:empty{display:none}
+dialog.wide{width:min(860px,calc(100vw - 20px))}dialog.wide .tiles{width:100%;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:700px){dialog.wide .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.real{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.real li{background:var(--soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.real .btn{align-self:flex-start}
+</style>
+<main id="home">
+<div class="top"><div class="wrap">
+<div class="bar"><span class="big">Marble Jar</span><button class="pill" id="jarbtn"><span class="dot"></span><span id="n">0</span><span class="sr">marbles</span></button><button class="ic" id="gu" aria-label="Grown-ups"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div>
+<h1>How tall are you?</h1>
+<div id="line" role="group" aria-label="Choose an age"></div>
+</div></div>
+<div class="wrap">
+<section data-tab="play"><h2>Play and learn</h2><div class="tiles" id="games"></div></section>
+<section id="vidsec" data-tab="watch" hidden><h2 id="wh">Watch</h2><form id="sf" role="search"><label for="q" class="sr">Search videos</label><input id="q" type="search" placeholder="Search videos" autocomplete="off" maxlength="60"><button class="btn">Search</button></form><div class="chips" id="chips"></div><p id="wm" role="status"></p><div class="tiles" id="vids"></div><button class="btn alt" id="mv" style="margin-top:18px">Show more videos</button></section>
+<section data-tab="jar" hidden><h2>My marble jar</h2><div id="jarbox"></div><h2>Get a marble away from the screen</h2><ul class="real" id="real"></ul></section>
+</div>
+<div class="wrap"><button class="btn" id="inst" hidden style="margin-top:22px">Install app</button></div>
+</main>
+<nav id="tabs"><button data-g="play"><svg viewBox="0 0 30 30"><path d="M3 12h7V8a4 4 0 1 1 8 0v4h7v6h-2a3.5 3.5 0 1 0 0 7h2v3H3z" fill="currentColor"/></svg>Play</button><button data-g="watch"><svg viewBox="0 0 30 30"><rect x="2" y="4" width="26" height="22" rx="6" fill="currentColor"/><path d="m12 10 9 5-9 5z" fill="#e8385d"/></svg>Watch</button><button data-g="jar"><svg viewBox="0 0 30 30"><rect x="7" y="1" width="16" height="5" rx="2" fill="currentColor"/><path d="M8 7h14q4 3 4 7v10q0 5-5 5H9q-5 0-5-5V14q0-4 4-7z" fill="currentColor"/><circle cx="11" cy="23" r="3.6" fill="#e8385d"/><circle cx="19" cy="23" r="3.6" fill="#2f6bff"/></svg>My jar</button></nav>
+<style>
+#stage{min-height:100dvh;background:var(--age);color:var(--deep);display:flex;flex-direction:column}
+#stage .bar{width:100%}
+#play{flex:1;width:100%;max-width:760px;margin:auto;padding:6px 18px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.q{font:800 clamp(26px,6vw,42px)/1.15 Grandstander,sans-serif;margin:0}
+.show{font-size:clamp(60px,16vw,110px);line-height:1.15;font-family:Grandstander,sans-serif;font-weight:800}
+.show{display:grid;place-items:center}.show svg{width:min(56vw,300px,32dvh)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.opt{background:#fff;color:var(--deep);border-radius:20px;min-height:84px;padding:12px;font:800 clamp(19px,4.6vw,30px)/1.15 Grandstander,sans-serif;display:grid;place-items:center}
+.opt svg{width:84px;height:84px}.opt.no{opacity:.35;animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.opt.yes{background:var(--deep);color:#fff}
+.dots{display:flex;gap:7px}.dots i{width:14px;height:14px;border-radius:50%;background:#fff}.dots i.on{background:var(--deep)}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px;width:100%}
+.abc button{background:#fff;border-radius:12px;min-height:50px;font:800 24px/1 Grandstander,sans-serif;padding-top:5px}.abc button.on{background:var(--deep);color:#fff}
+.card{background:#fff;border-radius:28px;width:100%;padding:20px}
+.grid{display:grid;gap:6px;width:min(100%,max(190px,(100dvh - var(--o,210px))*var(--r,1)),640px)}
+.cell{aspect-ratio:1;background:#fff;border-radius:12px;display:grid;place-items:center;font:800 clamp(20px,6vw,38px)/1 Grandstander,sans-serif;padding:0;color:var(--deep);width:100%}
+.cell.sel{outline:5px solid var(--deep);outline-offset:-5px}.cell.off{background:var(--deep);color:transparent}.cell.fix{background:#ffffff8c}.cell.bad{background:#ffb3c1}
+.row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.key{min-width:54px;min-height:54px;border-radius:14px;background:#fff;font:800 25px/1 Grandstander,sans-serif;padding:6px 12px}.key:disabled{opacity:.25}
+.key.w{font:600 16px/1.2 Lexend,sans-serif}
+.slot{flex:0 1 46px;min-height:56px;border-bottom:5px solid var(--deep);font:800 34px/56px Grandstander,sans-serif}
+.thing{font-size:clamp(44px,12vw,72px);line-height:1.2;padding:4px;transition:transform .2s;filter:grayscale(1) opacity(.5)}.thing.on{filter:none;transform:scale(1.12)}
+canvas{background:#fff;border-radius:22px;width:min(100%,max(220px,(100dvh - 290px)*1.2));touch-action:none;display:block}
+.sw{width:46px;height:46px;border-radius:50%;border:4px solid #fff}.sw.on{border-color:var(--deep)}
+#type{width:100%;font-size:18px;padding:14px;border-radius:14px;border:3px solid var(--deep);background:#fff;color:var(--deep)}
+.txt{font-size:20px;line-height:1.6;text-align:left}.txt .k{background:#bdf0d2}.txt .x{background:#ffb3c1}
+dialog{border:0;border-radius:26px;padding:24px;width:min(480px,calc(100vw - 28px));max-height:92dvh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#20204ab8}
+dialog .x{float:right;min-height:44px}
+#body{display:grid;gap:14px;justify-items:start;clear:both}#body>*{max-width:100%}
+#body iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+#body p{margin:0}#body svg{justify-self:center}
+label{display:grid;gap:5px;width:100%;font-weight:600}
+label input,label select{min-height:48px;font-size:16px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);padding:8px 12px;width:100%}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;font-size:15px}
+#jarbox{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:14px 0 30px;font:800 26px/1.15 Grandstander,sans-serif}
+.opt.hint{animation:hop .6s 3}.opt.hint{outline:6px solid var(--deep)}
+.chips button{display:inline-flex;align-items:center;gap:7px}.chips span{font-size:22px;line-height:1}
+@media(max-width:340px){.kid b{font-size:14px;padding:7px 7px 4px}.bar .big{font-size:21px}.wrap{padding:0 12px}#play{padding-inline:12px}.key{min-width:48px;min-height:48px}.tiles{gap:10px;grid-template-columns:1fr 1fr}.tile strong{font-size:17px;padding:0 10px 12px}dialog{padding:16px}#sf .btn{padding:10px 14px}.tile.vid .cover{padding:9px}.vid .cover i{width:36px;height:36px;right:8px;bottom:8px}.vid .cover i::after{left:14px;top:9px}}
+@media(min-width:1700px){.wrap{max-width:1500px}body{font-size:19px}.tile strong{font-size:27px}.opt{min-height:110px}#play{max-width:900px}}
+@media(max-height:560px) and (orientation:landscape){
+.kid svg{max-width:92px}#line{margin-top:0;background:none}h1{font-size:28px}.bar{padding-block:6px}#home{padding-bottom:70px}#tabs{padding-block:5px}#tabs button{min-height:46px;flex-direction:row;gap:10px}.tiles{grid-template-columns:repeat(4,1fr)}section{padding-top:20px}
+#stage .bar{padding-block:5px;max-width:none}.ic{width:46px;height:46px}
+#play{max-width:1000px;padding:0 18px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 22px;align-content:center;justify-items:center}
+#play>*{grid-column:2;margin-block:0}#play>.grid,#play>.card:not(.txt),#play>canvas{grid-column:1;grid-row:1/span 5;align-self:center}
+#play>.grid{width:min(100%,(100dvh - 74px)*var(--r,1))}#play>canvas{width:min(100%,(100dvh - 74px)*1.2)}
+#play:has(.opts)>*{grid-column:1}#play>.opts{grid-column:2!important;grid-row:1/span 5;align-self:center}.opt{min-height:66px;padding:7px}.opt svg{width:58px;height:58px}
+#play:has(#again)>svg{grid-column:1;grid-row:1/span 5;height:calc(100dvh - 80px)}
+#play:has(.txt)>*,#play:has(.thing)>*{grid-column:1/-1}.thing{font-size:44px}.txt{font-size:17px;padding:10px 16px;line-height:1.45}
+#play:has(#sl)>*{grid-column:2}#play:has(#sl)>.show,#play:has(#sl)>.q{grid-column:1;grid-row:1/span 4;align-self:center}
+.show{font-size:64px}.show svg{width:min(46dvh,100%)}.q{font-size:24px}.abc{grid-template-columns:repeat(7,1fr);gap:5px}.abc button{min-height:42px;font-size:20px}.key{min-height:44px;min-width:44px;font-size:21px}.sw{width:42px;height:42px}
+dialog.wide{width:min(960px,calc(100vw - 16px));padding:14px}dialog.wide #body{margin-top:8px!important}#body iframe{width:min(100%,(100dvh - 90px)*16/9);justify-self:center}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+hr{width:100%;border:0;border-top:2px solid var(--soft);margin:2px 0}
+</style>
+<main id="stage" hidden><div class="wrap bar"><button class="ic" id="back" aria-label="Go back"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.5 10v10h11V10"/></svg></button><span class="big" id="gname" style="margin:auto;text-align:center;font-size:clamp(18px,5.4vw,26px)"></span><button class="ic" id="say" aria-label="Read it to me"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.500-3.500H4z" fill="currentColor"/><path d="M15.500 9q2.500 3 0 6M18.500 6.500q5 5.500 0 11"/></svg></button></div><div id="play"></div></main>
+<dialog id="dlg" aria-labelledby="dt"><button class="btn alt x" id="dx">Close</button><h2 id="dt"></h2><div id="body" style="margin-top:18px"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=['#ffc52e','#ff9478','#6fd0ee','#74d9a5','#ffa9c6','#b8c4ff'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+/* ---------- content ---------- */
+const AGES=[
+{id:'a',label:'2–4',c:C[0],h:.42,games:['abc','count','shapes','colours','pairs1','jig1','sounds','draw'],
+ real:['Find five red things in your home.','Stomp like an elephant, then tiptoe like a mouse.','Build the tallest tower you can from cushions or blocks.']},
+{id:'b',label:'5–7',c:C[1],h:.6,games:['spell','add','clock','jig2','pairs2','abc','quiz1','draw'],
+ real:['Test ten things in a bowl of water. Which ones float?','Write a secret note and hide it for someone to find.','Make a paper plane and measure how far it flies.']},
+{id:'c',label:'8–10',c:C[2],h:.78,games:['times','quiz2','unscramble','sudoku4','robot','jig3','pairs3','draw'],
+ real:['Draw a map of your home with a secret treasure on it.','Build a bridge from paper that can hold a cup.','Learn to say hello in three new languages.']},
+{id:'d',label:'11–15',c:C[3],h:1,games:['robot','sudoku6','typing','patterns','quiz3','algebra','times','draw'],
+ real:['Cook one meal for your family, start to finish.','Film a one-minute explainer about something you know well.','Go for a walk and photograph ten different textures.']}];
+const ABC='Apple🍎 Ball⚽ Cat🐱 Dog🐶 Egg🥚 Fish🐟 Grapes🍇 Hat🎩 Ice🧊 Juice🧃 Key🔑 Lion🦁 Moon🌙 Nose👃 Octopus🐙 Pig🐷 Queen👸 Rainbow🌈 Sun☀️ Tree🌳 Umbrella☂️ Violin🎻 Whale🐳 Xylophone🎶 Yo-yo🪀 Zebra🦓'.split(' ').map(s=>{const m=s.match(/^([A-Za-z-]+)(.+)$/);return[m[1],m[2]]});
+const WORDS='cat🐱 dog🐶 sun☀️ bus🚌 pig🐷 bee🐝 fish🐟 frog🐸 moon🌙 star⭐ cake🎂 duck🦆 tree🌳 boat⛵ milk🥛 bear🐻'.split(' ').map(s=>{const m=s.match(/^([a-z]+)(.+)$/);return[m[1],m[2]]});
+const HARD=[['planet','Earth is one'],['volcano','A mountain that can erupt'],['library','A place full of books'],['dolphin','A clever sea mammal'],['triangle','It has three sides'],['oxygen','A gas we breathe'],['pyramid','Giant tomb in Egypt'],['compass','It points north'],['gravity','It pulls you down'],['blanket','It keeps you warm in bed'],['penguin','A bird that swims but cannot fly'],['thunder','You hear it after lightning']];
+const Q1=[['Which animal says moo?','Cow','Duck','Cat','Horse'],['How many legs does a spider have?','8','6','4','10'],['What do bees make?','Honey','Milk','Bread','Juice'],['Which one is hot?','The Sun','Snow','Ice','Rain'],['What do plants need to grow?','Water and light','Socks','Music','Candy'],['How many days are in a week?','7','5','10','12'],['What is a baby dog called?','Puppy','Kitten','Calf','Chick'],['Which season comes after winter?','Spring','Autumn','Summer','Winter again'],['What do you use to smell?','Nose','Ears','Knees','Eyes'],['Where do fish live?','In water','In nests','In trees','In caves on land']];
+const Q2=[['Which planet is closest to the Sun?','Mercury','Venus','Mars','Earth'],['What is the largest ocean?','Pacific','Atlantic','Indian','Arctic'],['How many bones does an adult human usually have?','206','106','306','56'],['Which is the biggest animal that has ever lived, as far as we know?','Blue whale','Elephant','T. rex','Giraffe'],['What gas do plants take in to make food?','Carbon dioxide','Helium','Oxygen','Neon'],['What is frozen water called?','Ice','Steam','Mist','Dew'],['Which continent is Egypt in?','Africa','Europe','South America','Australia'],['How many sides does a hexagon have?','6','5','7','8'],['What pumps blood around your body?','Heart','Lungs','Stomach','Brain'],['What is the capital of France?','Paris','Rome','Madrid','London'],['Which of these is a mammal?','Bat','Penguin','Frog','Shark'],['How many minutes are in two hours?','120','60','100','200']];
+const Q3=[['What is the chemical symbol for gold?','Au','Ag','Go','Gd'],['Which part of a cell holds most of its DNA?','Nucleus','Membrane','Ribosome','Cytoplasm'],['What is the capital of Australia?','Canberra','Sydney','Melbourne','Perth'],['Which planet has the shortest day?','Jupiter','Earth','Mars','Venus'],['What is 15% of 200?','30','15','35','20'],['Who wrote Romeo and Juliet?','William Shakespeare','Charles Dickens','Jane Austen','Mark Twain'],['What does a barometer measure?','Air pressure','Temperature','Wind speed','Rainfall'],['In which year did people first walk on the Moon?','1969','1959','1979','1945'],['What is the binary number 1010 in decimal?','10','8','12','5'],['What unit measures electric current?','Ampere','Volt','Watt','Ohm'],['What makes a good password?','Long and unique','Your birthday','Your pet’s name','The word password'],['Which gas makes up most of the air?','Nitrogen','Oxygen','Carbon dioxide','Argon']];
+const TYPE=['The lighthouse keeper counted seven ships before breakfast, and each one flew a different flag.','A good code comment explains why something happens, because the code already shows what happens.','When the power went out, the whole street came outside and noticed the stars for the first time.'];
+const shape=(s,f='#e8385d')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${f}">${{circle:'<circle cx="50" cy="50" r="42"/>',square:'<rect x="11" y="11" width="78" height="78" rx="5"/>',triangle:'<path d="M50 8 94 90H6z"/>',star:'<path d="m50 5 13 30 32 3-24 22 7 33-28-17-28 17 7-33L5 38l32-3z"/>',heart:'<path d="M50 91C-22 42 22-6 50 27 78-6 122 42 50 91z"/>',diamond:'<path d="M50 4 88 50 50 96 12 50z"/>'}[s]}</g></svg>`;
+const COL={red:'#e8385d',blue:'#2f6bff',yellow:'#ffc52e',green:'#27a567',orange:'#ff8a1f',pink:'#ff94c2'};
+const svgClock=(h,m)=>`<svg viewBox="0 0 200 200" role="img" aria-label="Clock"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#20204a" stroke-width="7"/>${[...Array(12)].map((_,i)=>{const a=(i+1)*Math.PI/6;return`<text x="${100+75*Math.sin(a)}" y="${107-75*Math.cos(a)}" text-anchor="middle" font-size="20" fill="#20204a">${i+1}</text>`}).join('')}<g stroke-linecap="round"><path d="M100 100V62" stroke="#e8385d" stroke-width="10" transform="rotate(${h*30+m/2} 100 100)"/><path d="M100 100V38" stroke="#20204a" stroke-width="6" transform="rotate(${m*6} 100 100)"/></g></svg>`;
+
+/* ---------- saved state ---------- */
+let S={age:'a',jar:0,added:[],hidden:[],limit:0,used:0,day:today(),lock:false,real:{},like:{},seen:[]};
+try{S={...S,...JSON.parse(localStorage.marblejar||'{}')}}catch{}
+const save=()=>{try{localStorage.marblejar=JSON.stringify(S)}catch{}};
+const age=()=>AGES.find(a=>a.id===S.age)||AGES[0];
+
+/* ---------- sound ---------- */
+let ac;const ding=ok=>{try{ac=ac||new AudioContext();(ok?[523,784]:[220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch{}};
+let line='';const speak=(t,auto)=>{line=t;if(auto&&S.age>'b')return;if(self.MarbleVoice)return MarbleVoice.say(t);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}catch{}};
+
+/* ---------- games ---------- */
+let el,live=0;
+const win=(msg='You did it!')=>{S.jar++;save();ding(1);live++;speak(msg,1);
+ el.innerHTML=`<h1>${msg}</h1>${jar(S.jar)}<p>One more marble. You have ${S.jar}.</p><div class="row"><button class="btn" id="again">Play again</button><button class="btn" id="more" style="background:#fff;color:#20204a">Pick another game</button></div>`;
+ $('again').onclick=()=>start(location.hash.slice(1));$('more').onclick=()=>go('')};
+const jar=n=>{const k=Math.min(n,48);let m='';for(let i=0;i<k;i++){const r=Math.floor(i/6),x=36+(i%6)*20+(r%2?10:0)-4,y=186-r*18;m+=`<circle cx="${x}" cy="${y}" r="10" fill="${['#e8385d','#2f6bff','#ffc52e','#27a567','#ff8a1f','#ff94c2'][(i*7+r)%6]}"/><circle cx="${x-3}" cy="${y-3}" r="2.6" fill="#fff"/>`}
+ return`<svg viewBox="0 0 170 210" width="190" role="img" aria-label="A jar with ${n} marbles"><path d="M42 24h86v12c18 6 27 16 27 34v112q0 20-20 20H35q-20 0-20-20V70c0-18 9-28 27-34z" fill="#ffffffd9" stroke="#20204a" stroke-width="5"/>${m}<rect x="36" y="6" width="98" height="20" rx="7" fill="#20204a"/></svg>`};
+const choose=(gen,rounds=8)=>()=>{let i=0,first=0,used=[];const next=()=>{if(i===rounds)return win(first===rounds?'Every one right!':`${first} right first time!`);
+ let q,t=0;do q=gen();while(used.includes(q.id||q.q)&&t++<40);used.push(q.id||q.q);let clean=true,over=false;
+ el.innerHTML=`<div class="dots" aria-label="Question ${i+1} of ${rounds}">${[...Array(rounds)].map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>${q.show?`<div class="show">${q.show}</div>`:''}<p class="q">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}" ${q.names?`aria-label="${q.names[j]}"`:''}>${o}</button>`).join('')}</div>`;
+ speak(q.say||q.q,1);const me=live;
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(over)return;if(+b.dataset.j===q.a){over=true;b.classList.add('yes');ding(1);if(clean)first++;i++;setTimeout(()=>me===live&&next(),650)}else{clean=false;b.classList.add('no');b.disabled=true;ding(0);if(el.querySelectorAll('.no').length===2)el.querySelector(`[data-j="${q.a}"]`).classList.add('hint')}})};next()};
+const four=(a,mk)=>{const s=new Set([a]);let t=0;while(s.size<4&&t++<200){const v=mk();if(v>=0)s.add(v)}const o=mix([...s]);return{o,a:o.indexOf(a)}};
+const quiz=Q=>choose(()=>{const[q,...o]=pick(Q),m=mix(o);return{q,o:m,a:m.indexOf(o[0])}});
+
+const pairs=n=>()=>{const set=mix('🐶 🐱 🦊 🐸 🐼 🦁 🐙 🐝 🐢 🦄'.split(' ')).slice(0,n),d=mix([...set,...set]);let open=[],got=0,turns=0,busy=false;
+ el.innerHTML=`<p class="q">Find the matching pairs</p><div class="grid" style="--r:${n===10?.8:n===6?1.33:2};grid-template-columns:repeat(4,1fr)">${d.map((e,i)=>`<button class="cell off" data-i="${i}" aria-label="Card ${i+1}">${e}</button>`).join('')}</div>`;speak('Find the matching pairs',1);
+ el.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{if(busy||!b.classList.contains('off'))return;b.classList.remove('off');open.push(b);if(open.length<2)return;turns++;const[x,y]=open;open=[];const me=live;
+  if(x.textContent===y.textContent){ding(1);if(++got===n)setTimeout(()=>me===live&&win(`Found them in ${turns} turns!`),500)}else{busy=true;setTimeout(()=>{x.classList.add('off');y.classList.add('off');busy=false},900)}})};
+const SCENES=[
+`<rect width="400" height="400" fill="#6fd0ee"/><circle cx="320" cy="75" r="45" fill="#ffc52e"/><path d="M0 230Q100 150 200 220T400 190V400H0z" fill="#27a567"/><path d="M0 310Q200 260 400 320V400H0z" fill="#2f6bff"/><path d="M90 160h110v100H90z" fill="#fff"/><path d="M75 165 145 95l70 70z" fill="#e8385d"/><path d="M130 205h35v55h-35z" fill="#20204a"/><path d="M230 335h110l-22 32h-66z" fill="#ff8a1f"/><path d="M282 330V245l50 75z" fill="#fff"/><path d="M40 60q20-30 45 0 35-10 30 22H30q-12-14 10-22z" fill="#fff"/>`,
+`<rect width="400" height="400" fill="#20204a"/><circle cx="80" cy="310" r="110" fill="#ff9478"/><circle cx="50" cy="280" r="22" fill="#e8385d"/><circle cx="120" cy="340" r="30" fill="#e8385d"/><circle cx="320" cy="85" r="48" fill="#ffc52e"/><ellipse cx="320" cy="85" rx="82" ry="15" fill="none" stroke="#fff" stroke-width="9"/><g transform="rotate(28 230 200)"><path d="M190 250V150q40-80 80 0v100z" fill="#fff"/><circle cx="230" cy="165" r="19" fill="#6fd0ee"/><path d="M190 205l-32 60h32zM270 205l32 60h-32z" fill="#e8385d"/><path d="M205 255h50l-25 65z" fill="#ff8a1f"/></g><g fill="#fff"><circle cx="50" cy="60" r="5"/><circle cx="150" cy="40" r="4"/><circle cx="370" cy="240" r="6"/><circle cx="300" cy="350" r="5"/><circle cx="200" cy="370" r="4"/><circle cx="110" cy="130" r="6"/></g>`];
+const jig=n=>()=>{const src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">${pick(SCENES)}</svg>`);let p=[...Array(n*n).keys()],sel=-1,mv=0,done=false;do p=mix(p);while(p.every((v,i)=>v===i));
+ el.innerHTML=`<p class="q">Tap two pieces to swap them</p><div class="grid" id="g" style="gap:3px;grid-template-columns:repeat(${n},1fr)"></div>`;speak('Tap two pieces to swap them',1);
+ const draw=()=>{$('g').innerHTML=p.map((v,i)=>`<button class="cell ${i===sel?'sel':''}" data-i="${i}" aria-label="Piece ${v+1}" style="border-radius:4px;background:url('${src.replace(/'/g,'%27')}') ${v%n/(n-1)*100}% ${Math.floor(v/n)/(n-1)*100}%/${n*100}%"></button>`).join('');
+  $('g').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;if(sel<0)sel=i;else{if(i!==sel){[p[i],p[sel]]=[p[sel],p[i]];mv++}sel=-1}draw();if(p.every((v,i)=>v===i)){done=true;const me=live;setTimeout(()=>me===live&&win(`Solved in ${mv} swaps!`),700)}})};draw()};
+const spell=hard=>()=>{let list=mix(hard?HARD:WORDS).slice(0,5),k=0;const next=()=>{if(k===5)return win('Super speller!');const[w,p]=list[k];let L;do L=mix([...w]);while(L.join('')===w);let at=[];
+ el.innerHTML=`${hard?`<p class="q">${p}</p>`:`<div class="show">${p}</div>`}<div class="row" id="sl" style="flex-wrap:nowrap;width:100%"></div><div class="row" id="ks"></div><button class="btn" id="un">Undo</button>`;speak(hard?p:w,1);
+ let ok=false;const draw=()=>{$('sl').innerHTML=[...w].map((_,i)=>`<span class="slot">${at[i]!=null?L[at[i]]:''}</span>`).join('');$('ks').innerHTML=L.map((c,i)=>`<button class="key" data-i="${i}" ${at.includes(i)?'disabled':''}>${c}</button>`).join('');
+  $('ks').querySelectorAll('button').forEach(b=>b.onclick=()=>{at.push(+b.dataset.i);draw();if(at.length===w.length){if(at.map(i=>L[i]).join('')===w){ok=true;ding(1);speak(w,1);k++;const me=live;setTimeout(()=>me===live&&next(),900)}else{ding(0);const me=live;setTimeout(()=>{if(me===live){at=[];draw()}},600)}}})};
+ $('un').onclick=()=>{if(!ok){at.pop();draw()}};draw()};next()};
+const sudoku=(n,bw,bh,holes)=>()=>{const base=[...Array(n*n)].map((_,i)=>{const r=Math.floor(i/n),c=i%n;return(bw*(r%bh)+Math.floor(r/bh)+c)%n});
+ const nums=mix([...Array(n).keys()]),rows=mix([...Array(n/bh).keys()]).flatMap(b=>mix([...Array(bh).keys()]).map(r=>b*bh+r)),cols=mix([...Array(n/bw).keys()]).flatMap(b=>mix([...Array(bw).keys()]).map(c=>b*bw+c));
+ const sol=[...Array(n*n)].map((_,i)=>nums[base[rows[Math.floor(i/n)]*n+cols[i%n]]]+1);
+ const clash=(g,i,v)=>g.some((x,j)=>j!==i&&x===v&&(Math.floor(j/n)===Math.floor(i/n)||j%n===i%n||(Math.floor(Math.floor(j/n)/bh)===Math.floor(Math.floor(i/n)/bh)&&Math.floor(j%n/bw)===Math.floor(i%n/bw))));
+ const count=g=>{const i=g.indexOf(0);if(i<0)return 1;let t=0;for(let v=1;v<=n&&t<2;v++)if(!clash(g,i,v)){g[i]=v;t+=count(g);g[i]=0}return t};
+ let g=[...sol],h=0;for(const i of mix([...sol.keys()])){if(h===holes)break;const v=g[i];g[i]=0;if(count([...g])>1)g[i]=v;else h++}
+ const fix=g.map(Boolean);let sel=g.indexOf(0),over=false;
+ el.innerHTML=`<p class="q" style="font-size:24px">Use 1 to ${n} once in every row, column and box</p><div class="grid" id="g" style="--o:${n>4?335:285}px;grid-template-columns:repeat(${n},1fr);gap:4px"></div><div class="row" id="ks">${[...Array(n)].map((_,i)=>`<button class="key" data-v="${i+1}">${i+1}</button>`).join('')}<button class="key w" data-v="0">Clear</button></div>`;line=`Use 1 to ${n} once in every row, column and box`;
+ const draw=()=>{$('g').innerHTML=g.map((v,i)=>{const r=Math.floor(i/n),c=i%n;return`<button class="cell ${fix[i]?'fix':''} ${i===sel?'sel':''} ${v&&clash(g,i,v)?'bad':''}" data-i="${i}" aria-label="Row ${r+1} column ${c+1}: ${v||'empty'}" style="border-radius:7px;${c%bw===bw-1&&c<n-1?'margin-right:0;box-shadow:6px 0 0 -1px #20204a':''}${r%bh===bh-1&&r<n-1?(c%bw===bw-1&&c<n-1?',0 6px 0 -1px #20204a':';box-shadow:0 6px 0 -1px #20204a'):''}">${v||''}</button>`}).join('');
+  $('g').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!fix[i]){sel=i;draw()}})};
+ $('ks').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(over)return;g[sel]=+b.dataset.v;draw();if(g.every((v,i)=>v&&!clash(g,i,v))){over=true;const me=live;setTimeout(()=>me===live&&win('Sudoku solved!'),500)}});draw()};
+const LV=[[['.....','.....','S..E.','.....','.....'],4,'Get the robot to the star.'],[['.....','..E..','..#..','S....','.....'],8,'Walls are in the way. Turn!'],[['....E','...#.','..#..','.#...','S....'],5,'Only 5 steps. Turn Repeat on.'],[['..#.E','.#...','#...#','...#.','S.#..'],4,'Climb the stairs with 4 steps on repeat.'],[['S....','.###.','####.','.###.','E....'],5,'All the way round with 5.']];
+const robot=()=>{let lv=0;const next=()=>{if(lv===LV.length)return win('You are a coder!');const[g,max,tip]=LV[lv],at=c=>{for(let r=0;r<5;r++)if(g[r].includes(c))return[r,g[r].indexOf(c)]};
+ let prog=[],loop=false,run=false,pos=at('S'),dir=1;
+ el.innerHTML=`<p class="q" style="font-size:23px">Level ${lv+1} of 5. ${tip}</p><div class="grid" id="g" style="--o:390px;grid-template-columns:repeat(5,1fr)"></div><div class="row" id="pr" style="min-height:44px"></div><div class="row"><button class="key" data-c="F" aria-label="Forward">↑</button><button class="key" data-c="L" aria-label="Turn left">↶</button><button class="key" data-c="R" aria-label="Turn right">↷</button><button class="key w" id="lp">Repeat: off</button><button class="key w" id="un">Undo</button><button class="btn" id="go">Run</button></div>`;line=tip;
+ const draw=()=>{$('g').innerHTML=g.flatMap((row,r)=>[...row].map((c,i)=>`<div class="cell" style="${c==='#'?'background:#20204a':''}">${r===pos[0]&&i===pos[1]?`<svg viewBox="0 0 100 100" style="width:84%;transform:rotate(${dir*90}deg)"><rect x="16" y="24" width="68" height="66" rx="18" fill="#e8385d"/><path d="M50 2 68 26H32z" fill="#20204a"/><circle cx="36" cy="48" r="10" fill="#fff"/><circle cx="64" cy="48" r="10" fill="#fff"/><circle cx="36" cy="45" r="5"/><circle cx="64" cy="45" r="5"/></svg>`:c==='E'?shape('star','#ff8a1f'):''}</div>`)).join('');
+  $('pr').innerHTML=[...Array(max)].map((_,i)=>`<span class="pill" style="min-width:42px;justify-content:center;font-size:20px;${prog[i]?'':'opacity:.45'}">${({F:'↑',L:'↶',R:'↷'})[prog[i]]||''}</span>`).join('')};
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(!run&&prog.length<max){prog.push(b.dataset.c);draw()}});
+ $('un').onclick=()=>{if(!run){prog.pop();draw()}};$('lp').onclick=()=>{if(!run){loop=!loop;$('lp').textContent='Repeat: '+(loop?'on':'off')}};
+ $('go').onclick=async()=>{if(run||!prog.length)return;run=true;const me=live;let ok=false;
+  out:for(let t=0;t<(loop?6:1);t++)for(const c of prog){await new Promise(r=>setTimeout(r,230));if(me!==live)return;if(c==='L')dir=(dir+3)%4;else if(c==='R')dir=(dir+1)%4;else{const r=pos[0]+[-1,0,1,0][dir],k=pos[1]+[0,1,0,-1][dir];if(!g[r]?.[k]||g[r][k]==='#')break out;pos=[r,k]}draw();if(g[pos[0]][pos[1]]==='E'){ok=true;break out}}
+  ding(ok);await new Promise(r=>setTimeout(r,650));if(me!==live)return;if(ok){lv++;next()}else{pos=at('S');dir=1;run=false;draw()}};draw()};next()};
+const G={
+abc:['ABCs',()=>{el.innerHTML=`<div class="card"><div class="show" id="pic"></div><p class="q" id="wd"></p></div><div class="abc">${ABC.map((a,i)=>`<button data-i="${i}" aria-label="${a[0][0]}">${a[0][0]}</button>`).join('')}</div>`;const seen=new Set;const set=(i,talk)=>{const[w,e]=ABC[i];$('pic').innerHTML=`${w[0]}${w[0].toLowerCase()} ${e}`;$('wd').textContent=`${w[0]} is for ${w}`;line=`${w[0]}. ${w[0]} is for ${w}`;if(talk)speak(line);el.querySelectorAll('.abc button').forEach((b,j)=>b.classList.toggle('on',j===i));seen.add(i);if(seen.size===26){const me=live;setTimeout(()=>me===live&&win('You tapped the whole alphabet!'),1800)}};el.querySelectorAll('.abc button').forEach(b=>b.onclick=()=>set(+b.dataset.i,1));set(0)}],
+count:['123s',()=>{let k=0;const ns=mix([2,3,4,5,6,7,8,9,10]).slice(0,5).sort((a,b)=>a-b);const next=()=>{if(k===5)return win('Great counting!');const n=ns[k],e=pick(['🍎','🐥','🎈','🐞','⭐']);let c=0;el.innerHTML=`<p class="q">Tap each one to count</p><div class="show" id="num">0</div><div class="row">${`<button class="thing" aria-label="Count me">${e}</button>`.repeat(n)}</div>`;speak('Tap each one to count',1);const me=live;el.querySelectorAll('.thing').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');$('num').textContent=++c;speak(String(c));if(c===n){k++;setTimeout(()=>me===live&&next(),1500)}})};next()}],
+shapes:['Shapes',choose(()=>{const o=mix(['circle','square','triangle','star','heart','diamond']).slice(0,4),a=R(4);return{q:`Find the ${o[a]}`,o:o.map(s=>shape(s,'#2f6bff')),names:o,a}},5)],
+colours:['Colors',choose(()=>{const o=mix(Object.keys(COL)).slice(0,4),a=R(4);return{q:`Find ${o[a]}`,o:o.map(s=>shape('circle',COL[s])),names:o.map((_,i)=>'Color '+(i+1)),a}},5)],
+sounds:['Animal sounds',choose(()=>{const A=[['🐄','moo'],['🐑','baa'],['🐶','woof'],['🐱','meow'],['🦆','quack'],['🦁','roar'],['🐷','oink'],['🐸','ribbit']],o=mix(A).slice(0,4),a=R(4);return{q:`Who says ${o[a][1]}?`,o:o.map(x=>`<span style="font-size:52px">${x[0]}</span>`),a}},6)],
+add:['Adding',choose(()=>{const a=1+R(9),b=1+R(9);return{q:`${a} + ${b} = ?`,say:`What is ${a} plus ${b}?`,...four(a+b,()=>a+b-4+R(9))}})],
+clock:['Tell the time',choose(()=>{const h=1+R(12),m=pick([0,30]),f=(h,m)=>h+':'+String(m).padStart(2,'0'),s=new Set([f(h,m)]);while(s.size<4)s.add(f(1+R(12),pick([0,30])));const o=mix([...s]);return{id:f(h,m),show:svgClock(h,m),q:'What time is it?',o,a:o.indexOf(f(h,m))}},6)],
+times:['Times tables',choose(()=>{const hi=S.age==='d'?15:10,a=2+R(hi-1),b=2+R(hi-1);return{q:`${a} × ${b} = ?`,say:`What is ${a} times ${b}?`,...four(a*b,()=>pick([a*b+a,a*b-a,a*b+b,a*b-b,a*b+10,a*b+1,a*b-2]))}},10)],
+algebra:['Find x',choose(()=>{const x=2+R(11),a=2+R(8),b=1+R(20);return{q:`${a}x + ${b} = ${a*x+b}. What is x?`,...four(x,()=>x-4+R(9))}})],
+patterns:['What comes next?',choose(()=>{const s=1+R(9),d=2+R(8);const[seq,why]=pick([[[0,1,2,3,4].map(i=>s+i*d)],[[0,1,2,3,4].map(i=>s*2**i)],[[0,1,2,3,4].map(i=>(s+i)**2)],[[0,1,2,3,4].map(i=>s+i*(i+1)/2)],[[0,1,2,3].reduce(a=>[...a,a.at(-1)+a.at(-2)],[s,s+d]).slice(0,5)]]);const a=seq[4];return{q:seq.slice(0,4).join(', ')+', ?',...four(a,()=>a+pick([-d,d,-1,1,2,-2,s,5,-5]))}})],
+quiz1:['Quiz',quiz(Q1)],quiz2:['Quiz',quiz(Q2)],quiz3:['Quiz',quiz(Q3)],
+pairs1:['Matching pairs',pairs(4)],pairs2:['Matching pairs',pairs(6)],pairs3:['Matching pairs',pairs(10)],
+jig1:['Picture puzzle',jig(2)],jig2:['Picture puzzle',jig(3)],jig3:['Picture puzzle',jig(4)],
+spell:['Spelling',spell(0)],unscramble:['Word scramble',spell(1)],
+sudoku4:['Mini sudoku',sudoku(4,2,2,8)],sudoku6:['Sudoku',sudoku(6,3,2,18)],robot:['Code the robot',robot],
+typing:['Typing test',()=>{const t=pick(TYPE);let t0=0;el.innerHTML=`<p class="q" style="font-size:26px">Type this as fast as you can</p><div class="card txt" id="tx"></div><input id="type" aria-label="Type here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Start typing here"><p id="sp" style="margin:0">Fix any mistakes to finish.</p>`;line=t;const inp=$('type');const draw=()=>{const v=inp.value;$('tx').innerHTML=[...t].map((c,i)=>`<span class="${i<v.length?(v[i]===c?'k':'x'):''}">${c}</span>`).join('')};inp.oninput=()=>{t0=t0||Date.now();draw();const m=Math.max((Date.now()-t0)/60000,.02);if(inp.value===t)win(`${Math.round(t.length/5/m)} words a minute!`)};draw()}],
+draw:['Drawing',()=>{el.innerHTML=`<canvas id="cv" width="1200" height="1000" aria-label="Drawing paper"></canvas><div class="row" id="sw">${['#20204a','#e8385d','#ff8a1f','#ffc52e','#27a567','#2f6bff','#ff94c2','#8a5a3c'].map((c,i)=>`<button class="sw ${i===1?'on':''}" data-c="${c}" style="background:${c}" aria-label="Color ${i+1}"></button>`).join('')}</div><div class="row"><button class="key w" data-w="10">Thin</button><button class="key w" data-w="28">Thick</button><button class="key w" id="un">Undo</button><button class="key w" id="cl">Clear</button><button class="btn" id="dn">I finished</button></div>`;line='Draw anything you like';
+ const cv=$('cv'),x=cv.getContext('2d');let st=[],col='#e8385d',w=28,cur;try{st=JSON.parse(localStorage.marbledraw||'[]')}catch{}
+ const paint=()=>{x.clearRect(0,0,1200,1000);x.lineCap=x.lineJoin='round';for(const s of st){x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();s.p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));if(s.p.length<2)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()}},keep=()=>{try{localStorage.marbledraw=JSON.stringify(st)}catch{}},pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*1200),Math.round((e.clientY-r.top)/r.height*1000)]};
+ cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch{}cur={c:col,w,p:[pt(e)]};st.push(cur);paint()};cv.onpointermove=e=>{if(cur){cur.p.push(pt(e));paint()}};cv.onpointerup=cv.onpointercancel=()=>{cur=0;keep()};
+ $('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{col=b.dataset.c;$('sw').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b))});el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>w=+b.dataset.w);$('un').onclick=()=>{st.pop();paint();keep()};$('cl').onclick=()=>{st=[];paint();keep()};$('dn').onclick=()=>win('Lovely drawing!');paint()}]};
+
+/* ---------- tile pictures ---------- */
+const T=(t,s=70,f='#20204a')=>`<text x="90" y="${64+s*.34}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="${s}" fill="${f}">${t}</text>`;
+const in2=(s,x,y,w)=>s.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w}" `);
+const art=k=>{k=k.replace(/\d$/,'');const c=(x,y,f,t)=>`<rect x="${x}" y="${y}" width="34" height="34" rx="7" fill="${f}"/>${t?`<text x="${x+17}" y="${y+25}" text-anchor="middle" font-family="Grandstander" font-weight="800" font-size="22" fill="#20204a">${t}</text>`:''}`;
+return`<svg viewBox="0 0 180 120" aria-hidden="true">${({abc:T('Abc'),count:T('123'),add:T('2+3'),times:T('7×8'),algebra:T('x = ?',56),quiz:`<path d="M42 16h96q14 0 14 14v48q0 14-14 14H92l-24 20V92H42q-14 0-14-14V30q0-14 14-14z" fill="#fff"/><text x="90" y="77" text-anchor="middle" font-family="Grandstander" font-weight="800" font-size="62" fill="#e8385d">?</text>`,
+shapes:in2(shape('triangle'),14,34,54)+in2(shape('circle','#2f6bff'),64,24,52)+in2(shape('star','#fff'),114,36,54),
+colours:['#e8385d','#2f6bff','#27a567','#ff8a1f','#fff','#ff94c2'].map((f,i)=>`<circle cx="${45+i%3*45}" cy="${40+Math.floor(i/3)*44}" r="19" fill="${f}"/>`).join(''),
+sounds:`<path d="M34 46h26l34-28v84L60 74H34z" fill="#20204a"/><path d="M110 42q16 18 0 36M126 28q30 32 0 64" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+pairs:`<rect x="34" y="22" width="52" height="76" rx="9" fill="#fff" transform="rotate(-8 60 60)"/><rect x="94" y="22" width="52" height="76" rx="9" fill="#fff" transform="rotate(8 120 60)"/>`+in2(shape('heart'),43,44,34)+in2(shape('heart'),103,44,34),
+jig:`<path d="M42 22h42v14q-12-4-12 8t12 8v46H42z" fill="#e8385d"/><path d="M92 22h46v76H92V52q-4 2-8 0-10-4 0-14 4-2 8 0z" fill="#fff"/>`,
+draw:`<path d="M26 92q30-60 52-22t56-34" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/><g transform="rotate(45 136 40)"><rect x="126" y="-10" width="20" height="46" fill="#e8385d"/><path d="M126 36h20l-10 20z" fill="#20204a"/></g>`,
+clock:`<g transform="translate(40 10) scale(.5)">${svgClock(3,0)}</g>`,
+spell:c(34,42,'#fff','c')+c(73,34,'#fff','a')+c(112,44,'#fff','t'),unscramble:c(26,54,'#fff','r')+c(62,28,'#fff','o')+c(98,56,'#fff','w')+c(132,30,'#fff','d'),
+sudoku:c(52,22,'#fff',1)+c(91,22,'#ffffff80','')+c(52,61,'#ffffff80','')+c(91,61,'#fff',2),
+robot:`<rect x="58" y="34" width="64" height="58" rx="16" fill="#e8385d"/><path d="M90 34V16" stroke="#20204a" stroke-width="6"/><circle cx="90" cy="14" r="8" fill="#20204a"/><circle cx="76" cy="58" r="10" fill="#fff"/><circle cx="104" cy="58" r="10" fill="#fff"/><circle cx="76" cy="58" r="4"/><circle cx="104" cy="58" r="4"/><path d="M76 78h28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+typing:`<rect x="22" y="32" width="136" height="62" rx="12" fill="#20204a"/>${[...Array(15)].map((_,i)=>`<rect x="${33+i%5*24}" y="${41+Math.floor(i/5)*17}" width="17" height="11" rx="3" fill="#fff"/>`).join('')}`,
+patterns:[14,22,31,42].map((r,i)=>`<rect x="${28+i*33}" y="${100-r*2}" width="25" height="${r*2}" rx="6" fill="${i===3?'#fff':'#20204a'}"/>`).join('')})[k]||''}</svg>`};
+const kid=(a,i)=>{const h=[120,170,220,280][i],b=h-30,f=['#e8385d','#2f6bff','#ffffff','#ff8a1f'][i];return`<svg viewBox="0 0 160 ${h}" aria-hidden="true"><path d="M20 ${h}V${h-b+60}Q20 ${h-b} 80 ${h-b}T140 ${h-b+60}V${h}z" fill="${f}" ${i===2?'stroke="#20204a" stroke-width="0"':''}/>${[`<path d="M80 30q-4-24 16-24" stroke="#20204a" stroke-width="7" fill="none" stroke-linecap="round"/>`,`<path d="M36 46 32 12 62 32zM124 46l4-34-30 20z" fill="${f}"/>`,`<path d="M48 40 40 8M112 40l8-32" stroke="#20204a" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="9" r="8" fill="#e8385d"/><circle cx="120" cy="9" r="8" fill="#e8385d"/>`,`<path d="M28 64q4-50 52-50t52 50z" fill="#20204a"/><path d="M112 58h46" stroke="#20204a" stroke-width="10" stroke-linecap="round"/>`][i]}<g transform="translate(0 ${i===3?92:72})">${i===0?'<circle cx="80" cy="4" r="21" fill="#fff"/><circle cx="82" cy="6" r="10" fill="#20204a"/>':'<circle cx="57" cy="4" r="16" fill="#fff" stroke="#20204a" stroke-width="3"/><circle cx="103" cy="4" r="16" fill="#fff" stroke="#20204a" stroke-width="3"/><circle cx="59" cy="6" r="7" fill="#20204a"/><circle cx="101" cy="6" r="7" fill="#20204a"/>'}<path d="M62 ${i?34:31}q18 16 36 0" stroke="#20204a" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>`};
+
+/* ---------- screens ---------- */
+let LIB=[],topic='',query='',shown=8,mode='';
+const TOP={songs:['Songs','song music sing nursery rhymes rhyme lullaby'],trucks:['Trucks','truck digger excavator car vehicle machine construction tractor'],letters:['Letters','abc abcs alphabet letter reading phonics read'],numbers:['Numbers','123 math maths counting count number adding'],moving:['Moving','dance dancing yoga exercise move wiggle'],animals:['Animals','animal pet ocean zoo wild dinosaur'],science:['Science','experiment why how body'],art:['Drawing','art draw paint craft'],space:['Space','planet planets star rocket moon astronaut universe'],building:['Building','build invention inventions engineer make'],puzzles:['Riddles','riddle puzzle brain logic'],coding:['Coding','code coding computer program app']};
+const EMO={songs:'🎵',trucks:'🚚',letters:'🔤',numbers:'🔢',moving:'🤸',animals:'🐯',science:'🔬',art:'🎨',space:'🚀',building:'🧱',puzzles:'🧩',coding:'💻'};
+const pool=()=>[...S.added.filter(v=>v.age===S.age).map(v=>[v.id,v.t,'Added by a grown-up',v.age,'']),...LIB.filter(v=>v[3].includes(S.age)&&!S.added.some(x=>x.id===v[0]&&x.age===S.age))].filter(v=>!S.hidden.includes(v[0]));
+// Kids' picks: channels and topics they play score higher. Every third pick is something new. All on this device.
+const hash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h%1000/1000};
+const likes=()=>S.like[S.age]||(S.like[S.age]={});
+const score=v=>{const l=likes(),m=Math.max(1,...Object.values(l));return((l['c:'+v[2]]||0)*1.4+(l['t:'+v[4]]||0))/m*2+hash(v[0]+today())-(S.seen.includes(v[0])?1.2:0)};
+const picks=(list,like)=>{const best=[...list].sort((a,b)=>score(b)-score(a)+(like?(b[4]===like[4])-(a[4]===like[4])+((b[2]===like[2])-(a[2]===like[2])):0)),fresh=best.filter(v=>!likes()['t:'+v[4]]).sort((a,b)=>hash(b[0]+today())-hash(a[0]+today())),out=[],used=new Set;
+ while(out.length<best.length){const from=!like&&out.length%3===2?fresh:best;const v=from.find(x=>!used.has(x[0]))||best.find(x=>!used.has(x[0]));used.add(v[0]);out.push(v)}return out};
+const find=q=>{const w=q.toLowerCase().replace(/blippy/g,'blippi').replace(/['’]/g,'').split(/[^\p{L}\p{N}]+/u).filter(x=>x&&!/^(the|a|an|for|of|and|video|videos|kids|show|me|about)$/.test(x));if(!w.length)return picks(pool());
+ return pool().map(v=>{const T=(v[1]+' '+v[2]).toLowerCase().replace(/['’]/g,''),K=((TOP[v[4]]||[]).join(' ')).toLowerCase();let n=0,all=true;for(let x of w){const y=x.length>3?x.replace(/s$/,''):x;if(T.includes(y))n+=3;else if(K.split(' ').some(k=>k.startsWith(y)))n+=1;else all=false}return[n+(all?5:0),v]}).filter(x=>x[0]>=(w.length>1?2:1)).sort((a,b)=>b[0]-a[0]||score(b[1])-score(a[1])).map(x=>x[1])};
+const like=(v,n)=>{const l=likes();if(v[4])l['t:'+v[4]]=(l['t:'+v[4]]||0)+n;l['c:'+v[2]]=(l['c:'+v[2]]||0)+n;S.seen=[v[0],...S.seen.filter(x=>x!==v[0])].slice(0,40);save()};
+const tile=(v,i)=>`<button class="tile vid ${inApp&&navigator.onLine?'pic':''}" data-v="${esc(v[0])}" style="--c:${C[(i+AGES.indexOf(age())+3)%6]}"><span class="cover">${inApp&&navigator.onLine?`<img src="https://i.ytimg.com/vi/${esc(v[0])}/mqdefault.jpg" alt="" loading="lazy">`:''}<span class="big">${esc(v[1])}</span><i></i></span><b>${esc(v[1])}</b><small>${esc(v[2])}</small></button>`;
+const wire=box=>{box.querySelectorAll('.vid').forEach(b=>b.onclick=()=>watch(pool().find(v=>v[0]===b.dataset.v)));box.querySelectorAll('img').forEach(i=>i.onerror=()=>{i.closest('.vid').classList.remove('pic');i.remove()})};
+const drawVids=()=>{const p=pool(),has=Object.keys(likes()).length;let list=query?find(query):topic?picks(p.filter(v=>v[4]===topic)):picks(p);
+ $('wh').textContent=has&&!query&&!topic?'More of what you like':'Watch';
+ const ts=Object.keys(TOP).filter(t=>p.some(v=>v[4]===t));$('chips').innerHTML=ts.map(t=>`<button data-t="${t}" aria-pressed="${t===topic}"><span aria-hidden="true">${EMO[t]}</span>${TOP[t][0]}</button>`).join('');
+ $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.t?'':b.dataset.t;query=$('q').value='';shown=8;drawVids()});
+ let m=!navigator.onLine?'Videos need the internet. Games still work.':'';
+ if(query&&!m){m=list.length?`Videos for “${query}”`:`No kids' videos for “${query}”. Try one of these.`;if(!list.length)list=picks(p)}
+ $('wm').textContent=m;if(!navigator.onLine)list=[];$('vids').innerHTML=list.slice(0,shown).map(tile).join('');$('mv').hidden=list.length<=shown;wire($('vids'))};
+$('sf').onsubmit=e=>{e.preventDefault();query=$('q').value.trim();topic='';shown=8;drawVids();$('q').blur()};$('q').oninput=()=>{if(!$('q').value&&query){query='';drawVids()}};
+$('mv').onclick=()=>{shown+=12;drawVids()};for(const e of['online','offline'])addEventListener(e,()=>drawVids());
+const home=()=>{const a=age();document.documentElement.style.setProperty('--age',a.c);$('n').textContent=S.jar;
+ $('line').innerHTML=AGES.map((x,i)=>`<button class="kid" data-a="${x.id}" aria-pressed="${x===a}" aria-label="Ages ${x.label}"><b>${x.label}</b>${kid(x,i)}</button>`).join('');
+ $('line').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a===S.age)return;const f=()=>{S.age=b.dataset.a;topic=query=$('q').value='';shown=8;save();home()};S.lock?gate(()=>{$('dlg').close();f()}):f()});
+ $('games').innerHTML=a.games.map((k,i)=>`<button class="tile" data-k="${k}" style="--c:${C[(i+AGES.indexOf(a)+1)%6]}">${art(k)}<strong>${G[k][0]}</strong></button>`).join('');
+ $('games').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.k));
+ drawVids();
+ $('jarbox').innerHTML=jar(S.jar)+`<span>${S.jar?`${S.jar} ${S.jar===1?'marble':'marbles'}!`:'Finish a game to drop in your first marble.'}</span>`;
+ $('real').innerHTML=a.real.map((t,i)=>{const d=S.real[a.id+i]===today();return`<li>${t}<button class="btn" data-i="${i}" ${d?'disabled style="opacity:.6"':''}>${d?'Done today':'I did it'}</button></li>`}).join('');
+ $('real').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.real[a.id+b.dataset.i]=today();S.jar++;save();ding(1);home()})};
+const box=(t,h,m='')=>{mode=m;$('dlg').classList.toggle('wide',m==='video');$('dt').textContent=t;$('body').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()};
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{mode='';clearInterval(tick);$('body').innerHTML='';$('dx').hidden=false;if(!$('stage').hidden)return;home()};
+$('dlg').oncancel=e=>{if($('dx').hidden)e.preventDefault()};
+// YouTube's player needs a real web address. Inside a claude.ai preview it is blocked, so the preview says so.
+const inApp=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)&&self===top;
+let tick=0,cur=null,secs=0;
+const next=v=>`<div class="tiles">${picks(pool().filter(x=>x[0]!==v[0]),v).slice(0,4).map(tile).join('')}</div>`;
+const watch=v=>{clearInterval(tick);cur=v;secs=0;like(v,1);
+ box(v[1],inApp?`<iframe id="yt" src="https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(v[1])}" allow="autoplay;encrypted-media;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><h3>Up next</h3>${next(v)}`:`<p>Videos play right here once the app is on its own web address. This preview can't play them.</p><h3>Up next</h3>${next(v)}`,'video');wire($('body'));$('dlg').scrollTop=0;
+ const f=$('yt');tick=setInterval(()=>{f?.contentWindow?.postMessage('{"event":"listening","id":1}','https://www.youtube-nocookie.com')},1000)};
+addEventListener('message',e=>{const f=$('yt');if(!f||e.source!==f.contentWindow||e.origin!=='https://www.youtube-nocookie.com')return;let d;try{d=JSON.parse(e.data)}catch{return}
+ const t=d.info?.currentTime;if(t>45&&secs<=45){secs=t;like(cur,2)}
+ const swap=(m)=>{clearInterval(tick);const p=document.createElement('p');p.textContent=m;f.replaceWith(p)};
+ if(d.event==='onError'){S.hidden.push(cur[0]);save();swap("That video can't play. Pick another one.")}
+ else if(d.info?.playerState===0||(d.event==='onStateChange'&&d.info===0))swap('The end! Pick another one, or play a game.')});
+const gate=ok=>{const a=12+R(8),b=3+R(6);box('Grown-ups only',`<label for="ga">What is ${a} × ${b}?<input id="ga" inputmode="numeric" autocomplete="off"></label><button class="btn" id="gb">Continue</button><p id="ge" role="status"></p>`,'grown');const t=()=>{if(+$('ga').value===a*b)ok();else{$('ge').textContent='That is not it. Try again.';$('ga').value=''}};$('gb').onclick=t;$('ga').onkeydown=e=>e.key==='Enter'&&t()};
+const ytid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})(?![\w-])/)||[])[1];
+const grown=()=>{const opt=AGES.map(a=>`<option value="${a.id}" ${a.id===S.age?'selected':''}>${a.label}</option>`).join('');
+ box('Grown-ups',`<label for="ag">Show videos and games for ages<select id="ag">${opt}</select></label><label for="lk" style="display:flex;align-items:center"><input type="checkbox" id="lk" style="width:26px;min-height:26px" ${S.lock?'checked':''}>Keep the app on this age</label>
+ <label for="lm">Daily time limit<select id="lm">${[0,15,30,45,60,90].map(m=>`<option value="${m}" ${m===S.limit?'selected':''}>${m?m+' minutes':'No limit'}</option>`).join('')}</select></label><hr>
+ <h3>Find a video on YouTube</h3><label for="sq">Topic<input id="sq" placeholder="dinosaurs"></label><a class="btn alt" id="sl" target="_blank" rel="noopener" href="https://www.youtube.com/">Search YouTube</a><p>This leaves the app. Watch a video first, then add it here.</p>
+ <label for="vu">Paste the video link<input id="vu" inputmode="url" placeholder="https://youtu.be/…"></label><label for="vt">Name to show<input id="vt" maxlength="60"></label><button class="btn" id="va">Add video</button><p id="vm" role="status"></p><hr>
+ <button class="btn alt" id="fg">Forget what they watched</button><h3>Videos for this age</h3>${pool().map(v=>`<div class="li"><span>${esc(v[1])}</span><button class="btn alt" data-r="${esc(v[0])}">Remove</button></div>`).join('')}${S.hidden.length?'<button class="btn alt" id="rs">Bring back removed videos</button>':''}<p>Settings, marbles and what they watch are saved only on this device. To install on iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen.</p>`,'grown');
+ $('fg').onclick=()=>{S.like={};S.seen=[];save();home();$('fg').textContent='Forgotten'};
+ const link=()=>$('sl').href='https://www.youtube.com/results?search_query='+encodeURIComponent(($('sq').value||'learning')+' for kids age '+age().label);link();$('sq').oninput=link;
+ $('ag').onchange=e=>{S.age=e.target.value;save();home();grown()};$('lk').onchange=e=>{S.lock=e.target.checked;save()};$('lm').onchange=e=>{S.limit=+e.target.value;save()};
+ $('va').onclick=()=>{const id=ytid($('vu').value);if(!id)return $('vm').textContent='That link has no YouTube video in it. Copy it from the Share button on the video.';S.hidden=S.hidden.filter(x=>x!==id);S.added=S.added.filter(x=>x.id!==id||x.age!==S.age);S.added.unshift({id,t:$('vt').value.trim()||'New video',age:S.age});save();home();grown();$('vm').textContent='Video added.'};
+ $('body').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const id=b.dataset.r;if(S.added.some(x=>x.id===id))S.added=S.added.filter(x=>x.id!==id||x.age!==S.age);else S.hidden.push(id);save();home();grown()});if($('rs'))$('rs').onclick=()=>{S.hidden=[];save();home();grown()}};
+let tab='play';const start=k=>{live++;try{speechSynthesis.cancel()}catch{}const g=G[k];$('home').hidden=!!g;$('stage').hidden=!g;scrollTo(0,0);if(!g){tab=['watch','jar'].includes(k)?k:'play';$('tabs').hidden=false;$('tabs').querySelectorAll('button').forEach(b=>b.dataset.g===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==tab);$('line').hidden=$('home').querySelector('h1').hidden=tab!=='play';return home()}el=$('play');document.documentElement.style.setProperty('--age',age().c);$('gname').textContent=g[0];$('tabs').hidden=true;g[1]()};
+const go=k=>{if(k)location.hash=k;else if(location.hash)location.hash='play';else start('')};
+addEventListener('hashchange',()=>start(location.hash.slice(1)));
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{speak(b.textContent,1);go(b.dataset.g)});$('back').onclick=()=>go('');$('say').onclick=()=>speak(line);$('gu').onclick=()=>gate(grown);$('jarbtn').onclick=()=>go('jar');
+const rest=()=>{if(S.day!==today()){S.day=today();S.used=0}if(S.limit&&S.used>=S.limit*60&&!$('rest')&&mode!=='grown'){live++;box('Time for a break',`<p id="rest">That is all the screen time for today. Your marbles are safe in the jar.</p>${jar(S.jar)}<button class="btn alt" id="rb">Grown-up: 15 more minutes</button>`);clearInterval(tick);$('dx').hidden=true;$('rb').onclick=()=>gate(()=>{S.used=Math.max(0,S.used-900);save();$('dx').hidden=false;$('dlg').close();start(location.hash.slice(1))})}};
+setInterval(()=>{if(!document.hidden){S.used+=5;rest();save()}},5000);
+start(location.hash.slice(1));rest();
+fetch('videos.json').then(r=>r.json()).then(v=>{LIB=v.filter(x=>/^[\w-]{11}$/.test(x[0]));if(!$('home').hidden)drawVids()}).catch(()=>{$('wm').textContent='The videos did not load. Check the internet and open the app again.'});
+if(inApp&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});$('inst').onclick=()=>{ask?.prompt();$('inst').hidden=true};
+}
+</script></body></html>
