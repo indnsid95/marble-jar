@@ -1,0 +1,15 @@
+Animal sounds in Marble Jar
+
+Clips come from the ESC-50 collection by Karol J. Piczak (https://github.com/karolpiczak/ESC-50).
+Each was cut shorter and made an even loudness. CC0 is public domain. CC-BY is https://creativecommons.org/licenses/by/3.0/
+
+dog: "Dog Bark 4.wav" by esperri, CC0, http://www.freesound.org/people/esperri/sounds/118964/
+cat: "Cat meowing x5" by peridactyloptrix, CC0, http://www.freesound.org/people/peridactyloptrix/sounds/214759/
+cow: "Cow mooing in south of France (Limousin)" by felix.blume, CC0, http://www.freesound.org/people/felix.blume/sounds/163727/
+pig: "Pig 4 (B).wav" by confusion_music, CC-BY, http://www.freesound.org/people/confusion_music/sounds/103418/
+sheep: "110419-000_sheep_bleating.wav" by reinsamba, CC-BY, http://www.freesound.org/people/reinsamba/sounds/119161/
+rooster: "brahma-rooster.wav" by signorvaso, CC0, http://www.freesound.org/people/signorvaso/sounds/154957/
+hen: "20110503_clucking.04.wav" by dobroide, CC-BY, http://www.freesound.org/people/dobroide/sounds/120586/
+frog: "tree frog.wav" by reinsamba, CC-BY, http://www.freesound.org/people/reinsamba/sounds/15689/
+bird: "Song thrush (pevchiy drozd)" by urupin, CC0, http://www.freesound.org/people/urupin/sounds/122616/
+cricket: "barrage_of_crickets_chirping.wav" by ianjuby, CC0, http://www.freesound.org/people/ianjuby/sounds/134802/
