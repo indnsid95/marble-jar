@@ -27,6 +27,8 @@ jobs:
         run: node scripts/update-videos.mjs
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - name: Mark this version for the Android app
+        run: node scripts/make-version.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
