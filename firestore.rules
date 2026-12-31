@@ -9,5 +9,28 @@ service cloud.firestore {
         && request.resource.data.data is string
         && request.resource.data.data.size() < 500000;
     }
+    // Online board games. A room can be opened only by someone who knows its secret code; rooms can never be listed.
+    match /rooms/{code} {
+      function ok() {
+        return request.resource.data.keys().hasOnly(['data', 'host', 'uids'])
+          && request.resource.data.data is string && request.resource.data.data.size() < 20000
+          && request.resource.data.uids is list && request.resource.data.uids.size() <= 4;
+      }
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && ok() && code.matches('[A-Z2-9]{6}')
+        && request.resource.data.host == request.auth.uid && request.resource.data.uids == [request.auth.uid];
+      allow update: if request.auth != null && ok() && request.resource.data.host == resource.data.host
+        && ((request.auth.uid in resource.data.uids && request.resource.data.uids == resource.data.uids)
+          || (!(request.auth.uid in resource.data.uids) && request.resource.data.uids == resource.data.uids.concat([request.auth.uid])));
+      allow delete: if request.auth != null && request.auth.uid == resource.data.host;
+    }
+    // A note from one family to a friend. Its name is both account ids: the first writes it, and only those two can read it.
+    match /links/{id} {
+      function writer() { return request.auth != null && id.split('_')[0] == request.auth.uid; }
+      allow get: if writer() || (request.auth != null && id.split('_')[1] == request.auth.uid);
+      allow delete: if writer();
+      allow create, update: if writer() && request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 2000;
+    }
   }
 }

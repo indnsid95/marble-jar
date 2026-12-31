@@ -49,9 +49,21 @@ Only names, birthday month and year, marbles, video choices and settings are sav
 
 ## Update the Android app file (APK)
 
-In the app, tap the settings wheel, answer the question, and paste this page's `github.io` address under App updates. It then gets new games, fixes and videos by itself each time it opens with internet, and shows them the next time it starts. Update now does it right away.
+In the app, tap the settings wheel, open it, and paste this page's `github.io` address under App updates. It then gets new games, fixes and videos by itself each time it opens with internet, and shows them the next time it starts. Update now does it right away.
 
 GitHub pauses daily updates after 60 days with no changes to a public repository. Press Enable workflow in the Actions tab to restart them.
+
+## Opening Settings
+
+Settings asks a math question at first. In Settings, under Opening Settings, you can switch to your own password. If you forget it, tap I forgot it and come back after 24 hours.
+
+## Online board games
+
+Two families can play board games from different homes. Both sign in with Google in Settings, and a grown-up turns on online board games. One player gets a 6-letter code and the other types it in. After that they are saved as friends and can invite each other by name. The friend has to have Marble Jar open to see an invite.
+
+Friends also see each other's level under My jar, Who is ahead, Friends.
+
+Players see only a nickname, a monster and a level. There is no chat and no way to meet strangers. This needs the full `firestore.rules` file from step 4 of Google sign-in.
 
 ## Credits
 
