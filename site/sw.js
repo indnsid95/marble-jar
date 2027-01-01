@@ -1,5 +1,5 @@
 // Keeps the games working with no internet. Videos always come live from YouTube.
-const C='marble-jar-3',FILES=['./','index.html','videos.json','manifest.webmanifest','icon-192.png','fonts/grandstander-800.woff2','fonts/lexend-400.woff2','fonts/lexend-600.woff2','config.json','voice.json',...'cat dog cow pig sheep rooster hen frog bird cricket'.split(' ').map(n=>'sounds/'+n+'.mp3')];
+const C='marble-jar-4',FILES=['./','index.html','videos.json','manifest.webmanifest','icon-192.png','fonts/grandstander-800.woff2','fonts/lexend-400.woff2','fonts/lexend-600.woff2','config.json','voice.json',...'cat dog cow pig sheep rooster hen frog bird cricket'.split(' ').map(n=>'sounds/'+n+'.mp3')];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('marble-jar-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;

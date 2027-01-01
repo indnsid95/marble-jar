@@ -42,6 +42,8 @@ These three values are meant to be public. The rules in step 4 are what keep eac
 
 Only names, birthday month and year, marbles, video choices and settings are saved online. Drawings stay on the device. Settings in the app has a button to delete the online copy.
 
+On Google's sign-in page, tap your account in the list. The blue name above it opens a small box with an email link, which starts a new email instead of signing in.
+
 ## Install it
 
 - Android: open the address in Chrome and tap Install at the top.
@@ -52,6 +54,10 @@ Only names, birthday month and year, marbles, video choices and settings are sav
 In the app, tap the settings wheel, open it, and paste this page's `github.io` address under App updates. It then gets new games, fixes and videos by itself each time it opens with internet, and shows them the next time it starts. Update now does it right away.
 
 GitHub pauses daily updates after 60 days with no changes to a public repository. Press Enable workflow in the Actions tab to restart them.
+
+## Lessons and help
+
+Learning games start with a short talking lesson, then a quiz. The lesson shows the first three times each child opens that game. After that, the ? button at the top plays it again. Every other game has How to play behind the same ? button.
 
 ## Opening Settings
 
